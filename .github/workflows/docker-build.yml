@@ -58,5 +58,9 @@ jobs:
           push: ${{ github.event_name != 'pull_request' }}
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}
+          # Aliyun ACR rejects the OCI empty manifest (application/vnd.oci.empty.v1+json)
+          # that BuildKit emits for provenance attestations. Disable provenance so the
+          # push produces a plain Docker manifest the registry accepts.
+          provenance: false
           cache-from: type=gha
           cache-to: type=gha,mode=max
